@@ -1035,8 +1035,10 @@ fn main() {
         vec![search().join("include")]
     }
     // Use prebuilt library
-    else if let Ok(ffmpeg_dir) = env::var("FFMPEG_DIR") {
-        let ffmpeg_dir = PathBuf::from(ffmpeg_dir);
+    else if env::var("CARGO_CFG_TARGET_OS") == Ok("windows".to_string())
+        && env::var("FFMPEG_DIR").is_ok()
+    {
+        let ffmpeg_dir = PathBuf::from(env::var("FFMPEG_DIR").unwrap());
         if ffmpeg_dir.join("lib/amd64").exists()
             && env::var("CARGO_CFG_TARGET_ARCH").as_deref() == Ok("x86_64")
         {
